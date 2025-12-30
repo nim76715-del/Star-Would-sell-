@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Stars Seller - স্টার বিক্রয়ের প্ল্যাটফর্ম</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #0088cc;
+            --primary-dark: #006699;
+            --secondary: #2ecc71;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --success: #27ae60;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 15px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .admin-panel {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .admin-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content Container */
+        .content-container {
+            display: none;
+        }
+
+        .content-container.active {
+            display: block;
+        }
+
+        /* User Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-1 .stat-icon { background: rgba(0, 136, 204, 0.1); color: var(--primary); }
+        .stat-2 .stat-icon { background: rgba(46, 204, 113, 0.1); color: var(--secondary); }
+        .stat-3 .stat-icon { background: rgba(155, 89, 182, 0.1); color: #9b59b6; }
+
+        .stat-info h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Package Creator */
+        .packages-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .package-creator {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px dashed #ddd;
+        }
+
+        .creator-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        @media (max-width: 768px) {
+            .creator-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 136, 204, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .price-display {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-weight: 600;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .price-display.error {
+            color: var(--danger);
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .price-display.success {
+            color: var(--success);
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .add-package-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .add-package-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        /* Packages Grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .package-card.selected {
+            border-color: var(--primary);
+            background: rgba(0, 136, 204, 0.05);
+        }
+
+        .stars-count {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-bdt {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .price-usd {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .delete-package {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .package-card:hover .delete-package {
+            opacity: 1;
+        }
+
+        .buy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            width: 100%;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .buy-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Payment Methods Section */
+        .payment-methods {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .payment-option {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(0, 136, 204, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .payment-bkash .payment-icon { color: #e2136e; }
+        .payment-nagad .payment-icon { color: #f8a61c; }
+        .payment-rocket .payment-icon { color: #9b59b6; }
+
+        .payment-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 10px 0;
+        }
+
+        .payment-name {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Payment Number Input */
+        .payment-number-input {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Order Form */
+        .order-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .submit-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        /* Instructions */
+        .instructions {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .steps {
+            list-style: none;
+        }
+
+        .steps li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .steps li:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Telegram Channel */
+        .telegram-channel {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--primary);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .channel-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Customization Section */
+        .customization {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .theme-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .theme-option {
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .theme-option:hover {
+            transform: translateY(-3px);
+        }
+
+        .theme-option.active {
+            border-color: var(--primary);
+            background: rgba(0, 136, 204, 0.1);
+        }
+
+        .theme-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .admin-sidebar {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-stats {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Verification Items */
+        .verification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .verification-item {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .verification-item.pending {
+            border-color: var(--warning);
+            background: rgba(243, 156, 18, 0.05);
+        }
+
+        .verification-item.verified {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.05);
+        }
+
+        .verification-item.paid {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .screenshot-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .verify-action-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .verify-btn {
+            background: var(--success);
+            color: white;
+        }
+
+        .reject-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        .mark-paid-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        /* Password Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .error-message {
+            color: var(--danger);
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Payment Info in Admin */
+        .payment-info {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .payment-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--gray);
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .dashboard, .admin-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-lock"></i> অ্যাডমিন এক্সেস
+            </h2>
+            <p style="margin-bottom: 20px; color: var(--gray);">
+                অ্যাডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন
+            </p>
+            <input type="password" class="password-input" id="adminPassword" placeholder="পাসওয়ার্ড দিন">
+            <button class="submit-btn" onclick="checkAdminPassword()">
+                <i class="fas fa-unlock"></i> প্রবেশ করুন
+            </button>
+            <div class="error-message" id="passwordError">
+                ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fab fa-telegram"></i>
+                <h1>Telegram <span>Stars Seller</span></h1>
+            </div>
+            <div class="admin-panel">
+                <button class="admin-btn" id="userPanelBtn" onclick="showUserPanel()">
+                    <i class="fas fa-user"></i> ইউজার প্যানেল
+                </button>
+                <button class="admin-btn" id="adminPanelBtn" onclick="showAdminPanel()">
+                    <i class="fas fa-shield-alt"></i> অ্যাডমিন প্যানেল
+                </button>
+            </div>
+        </header>
+
+        <!-- User Panel (Default) -->
+        <div class="content-container active" id="userPanel">
+            <div class="dashboard">
+                <div>
+                    <!-- Stats -->
+                    <div class="stats-container">
+                        <div class="stat-card stat-1">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalStars">0</h3>
+                                <p>মোট স্টার বিক্রয়</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-2">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="verifiedOrders">0</h3>
+                                <p>ভেরিফাইড অর্ডার</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-3">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeSellers">0</h3>
+                                <p>একটিভ সেলার</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Package Creator -->
+                    <div class="packages-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-plus-circle"></i> স্টার বিক্রি করুন
+                        </h2>
+                        <div class="package-creator">
+                            <div class="creator-form">
+                                <div class="form-group">
+                                    <label class="form-label">স্টার সংখ্যা</label>
+                                    <input type="number" class="form-input" id="starsInput" placeholder="স্টার সংখ্যা লিখুন" min="1" value="100">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">পাওয়া যাবে</label>
+                                    <div class="price-display success" id="bdtPriceDisplay">
+                                        100 স্টার = ৳ 100
+                                    </div>
+                                </div>
+                                <button class="add-package-btn" onclick="addCustomPackage()">
+                                    <i class="fas fa-plus"></i> প্যাকেজ যোগ করুন
+                                </button>
+                            </div>
+                        </div>
+
+                        <h2 class="section-title" style="margin-top: 30px;">
+                            <i class="fas fa-gem"></i> স্টার বিক্রির রেট
+                        </h2>
+                        <div class="packages-grid" id="packagesGrid">
+                            <!-- Packages will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods">
+                        <h2 class="section-title">
+                            <i class="fas fa-money-bill-wave"></i> টাকা নেওয়ার মাধ্যম
+                        </h2>
+                        <p style="color: var(--gray); margin-bottom: 15px;">
+                            আপনার টাকা নেওয়ার মাধ্যম নির্বাচন করুন:
+                        </p>
+                        <div class="payment-options">
+                            <div class="payment-option payment-bkash" onclick="selectPaymentMethod('bkash')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="payment-name">বিকাশ</div>
+                                <div class="payment-number" id="bkashNumber">আপনার নম্বর</div>
+                            </div>
+                            <div class="payment-option payment-nagad" onclick="selectPaymentMethod('nagad')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="payment-name">নগদ</div>
+                                <div class="payment-number" id="nagadNumber">আপনার নম্বর</div>
+                            </div>
+                            <div class="payment-option payment-rocket" onclick="selectPaymentMethod('rocket')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="payment-name">রকেট</div>
+                                <div class="payment-number" id="rocketNumber">আপনার নম্বর</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Number Input -->
+                        <div class="payment-number-input" id="customPaymentInput">
+                            <div class="form-group">
+                                <label class="form-label">আপনার নম্বর লিখুন</label>
+                                <input type="text" class="form-input" id="customPaymentNumber" placeholder="01XXXXXXXXX" required>
+                                <small style="color: var(--gray); margin-top: 5px; display: block;">
+                                    আপনার বিকাশ/নগদ/রকেট নম্বর লিখুন
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <div class="order-form">
+                        <h2 class="section-title">
+                            <i class="fas fa-shopping-cart"></i> স্টার বিক্রি করুন
+                        </h2>
+                        <form id="orderForm">
+                            <div class="form-group">
+                                <label class="form-label">আপনার টেলিগ্রাম ইউজারনেম</label>
+                                <input type="text" class="form-input" id="telegramUsername" placeholder="@username" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">সিলেক্টেড স্টার প্যাকেজ</label>
+                                <input type="text" class="form-input" id="selectedPackage" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">টাকা নেওয়ার মাধ্যম</label>
+                                <input type="text" class="form-input" id="selectedPaymentMethod" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">টেলিগ্রাম স্টার পাঠানোর স্ক্রিনশট</label>
+                                <input type="file" class="form-input" id="telegramScreenshot" accept="image/*" required>
+                                <small style="color: var(--gray); margin-top: 5px; display: block;">
+                                    @star_zon চ্যানেলে স্টার পাঠানোর স্ক্রিনশট
+                                </small>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i> বিক্রি করার জন্য জমা দিন
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Telegram Channel -->
+                    <div class="telegram-channel">
+                        <h3><i class="fab fa-telegram"></i> স্টার পাঠানোর চ্যানেল</h3>
+                        <p>টেলিগ্রাম স্টার এই চ্যানেলে পাঠান এবং স্ক্রিনশট দিন</p>
+                        <a href="https://t.me/star_zon" target="_blank" class="channel-link">
+                            <i class="fab fa-telegram"></i> স্টার পাঠানোর চ্যানেল - @star_zon
+                        </a>
+                        <br><br>
+                        <a href="https://t.me/star_would" target="_blank" class="channel-link" style="background: rgba(255,255,255,0.2); color: white;">
+                            <i class="fas fa-headset"></i> অ্যাডমিনের সাথে যোগাযোগ - @star_would
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <!-- Instructions -->
+                    <div class="instructions">
+                        <h3><i class="fas fa-info-circle"></i> কিভাবে স্টার বিক্রি করবেন</h3>
+                        <ol class="steps">
+                            <li>
+                                <div class="step-number">1</div>
+                                <div>স্টার প্যাকেজ সিলেক্ট করুন</div>
+                            </li>
+                            <li>
+                                <div class="step-number">2</div>
+                                <div>টাকা নেওয়ার মাধ্যম নির্বাচন করুন</div>
+                            </li>
+                            <li>
+                                <div class="step-number">3</div>
+                                <div>আপনার নম্বর দিন</div>
+                            </li>
+                            <li>
+                                <div class="step-number">4</div>
+                                <div>স্টার @star_zon চ্যানেলে পাঠান</div>
+                            </li>
+                            <li>
+                                <div class="step-number">5</div>
+                                <div>স্ক্রিনশট আপলোড করুন</div>
+                            </li>
+                            <li>
+                                <div class="step-number">6</div>
+                                <div>অ্যাডমিন ভেরিফাই করলে টাকা পেয়ে যাবেন</div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Theme Customization -->
+                    <div class="customization">
+                        <h3><i class="fas fa-palette"></i> থিম কাস্টমাইজেশন</h3>
+                        <p style="margin-bottom: 15px; color: var(--gray);">
+                            আপনার পছন্দমতো থিম সিলেক্ট করুন:
+                        </p>
+                        <div class="theme-selector">
+                            <div class="theme-option active" onclick="changeTheme('light')">
+                                <div class="theme-color" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);"></div>
+                                <div>লাইট থিম</div>
+                            </div>
+                            <div class="theme-option" onclick="changeTheme('dark')">
+                                <div class="theme-color" style="background: #2c3e50;"></div>
+                                <div>ডার্ক থিম</div>
+                            </div>
+                            <div class="theme-option" onclick="changeTheme('blue')">
+                                <div class="theme-color" style="background: #3498db;"></div>
+                                <div>ব্লু থিম</div>
+                            </div>
+                            <div class="theme-option" onclick="changeTheme('green')">
+                                <div class="theme-color" style="background: #27ae60;"></div>
+                                <div>গ্রিন থিম</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel (Hidden by default) -->
+        <div class="content-container" id="adminPanel">
+            <div class="admin-dashboard">
+                <!-- Admin Sidebar -->
+                <div class="admin-sidebar">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">
+                        <i class="fas fa-cog"></i> অ্যাডমিন কন্ট্রোল
+                    </h3>
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="margin-bottom: 10px; color: var(--dark);">সর্বশেষ আপডেট</h4>
+                        <p style="color: var(--gray); font-size: 14px;" id="lastUpdate">
+                            লোডিং...
+                        </p>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="margin-bottom: 10px; color: var(--dark);">সিস্টেম তথ্য</h4>
+                        <p style="color: var(--gray); font-size: 14px;">
+                            <i class="fas fa-database"></i> মোট অর্ডার: <span id="totalOrdersCount">0</span>
+                        </p>
+                        <p style="color: var(--gray); font-size: 14px;">
+                            <i class="fas fa-clock"></i> পেন্ডিং: <span id="pendingOrdersCount">0</span>
+                        </p>
+                        <p style="color: var(--gray); font-size: 14px;">
+                            <i class="fas fa-money-bill-wave"></i> টাকা বাকি: <span id="pendingPayment">৳ 0</span>
+                        </p>
+                    </div>
+                    
+                    <button class="logout-btn" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i> লগআউট
+                    </button>
+                </div>
+
+                <!-- Admin Main Content -->
+                <div>
+                    <!-- Admin Stats -->
+                    <div class="admin-stats">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-bar"></i> অ্যাডমিন ড্যাশবোর্ড
+                        </h2>
+                        <div class="stats-container">
+                            <div class="stat-card stat-1">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="adminPendingOrders">0</h3>
+                                    <p>পেন্ডিং অর্ডার</p>
+                                </div>
+                            </div>
+                            <div class="stat-card stat-2">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="adminVerifiedOrders">0</h3>
+                                    <p>ভেরিফাইড অর্ডার</p>
+                                </div>
+                            </div>
+                            <div class="stat-card stat-3">
+                                <div class="stat-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="adminPendingPayment">৳ 0</h3>
+                                    <p>পেমেন্ট বাকি</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verification Section -->
+                    <div class="admin-content">
+                        <h2 class="section-title">
+                            <i class="fas fa-clipboard-check"></i> অর্ডার ম্যানেজমেন্ট
+                        </h2>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <button class="admin-btn" onclick="showPendingOrders()" style="background: var(--warning);">
+                                <i class="fas fa-clock"></i> পেন্ডিং
+                            </button>
+                            <button class="admin-btn" onclick="showVerifiedOrders()" style="background: var(--success);">
+                                <i class="fas fa-check"></i> ভেরিফাইড
+                            </button>
+                            <button class="admin-btn" onclick="showPaidOrders()" style="background: #3498db;">
+                                <i class="fas fa-money-bill-wave"></i> পেমেন্ট করা
+                            </button>
+                        </div>
+
+                        <div id="verificationContent">
+                            <!-- Verification items will be loaded here -->
+                            <p style="text-align: center; padding: 50px; color: var(--gray);">
+                                অর্ডার লোড হচ্ছে...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© ২০২৩ Telegram Stars Seller. টেলিগ্রাম স্টার বিক্রয়ের নিরাপদ প্ল্যাটফর্ম।</p>
+            <p style="margin-top: 10px;">অ্যাডমিন: @star_would | স্টার পাঠান: @star_zon</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            ADMIN_PASSWORD: "stararafat",
+            STARS_TO_BDT_RATE: 1,
+            TELEGRAM_PAYMENT_CHANNEL: "https://t.me/star_zon",
+            TELEGRAM_CONTACT_CHANNEL: "https://t.me/star_would"
+        };
+
+        // State management
+        let currentView = 'user';
+        let isAdminAuthenticated = false;
+        let orders = [];
+        let packages = [];
+        let selectedPaymentMethod = null;
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Load data from localStorage
+            loadData();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Initialize real-time price calculation
+            setupRealTimePrice();
+            
+            // Load initial view
+            showUserPanel();
+            
+            // Update last update time
+            updateLastUpdateTime();
+        }
+
+        function loadData() {
+            // Load orders
+            const savedOrders = localStorage.getItem('telegramOrders');
+            orders = savedOrders ? JSON.parse(savedOrders) : [];
+            
+            // Load packages
+            const savedPackages = localStorage.getItem('telegramPackages');
+            if (savedPackages) {
+                packages = JSON.parse(savedPackages);
+            } else {
+                // Default packages
+                packages = [
+                    { stars: 100, bdt: 100, usd: "0.91" },
+                    { stars: 500, bdt: 500, usd: "4.55" },
+                    { stars: 1000, bdt: 1000, usd: "9.09" },
+                    { stars: 5000, bdt: 5000, usd: "45.45" },
+                    { stars: 10000, bdt: 10000, usd: "90.91" }
+                ];
+                savePackages();
+            }
+            
+            // Load stats
+            updateStats();
+            
+            // Load user packages
+            loadUserPackages();
+        }
+
+        function saveData() {
+            localStorage.setItem('telegramOrders', JSON.stringify(orders));
+            savePackages();
+        }
+
+        function savePackages() {
+            localStorage.setItem('telegramPackages', JSON.stringify(packages));
+        }
+
+        function setupEventListeners() {
+            // Order form submission
+            document.getElementById('orderForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitOrder();
+            });
+
+            // Stars input for real-time calculation
+            document.getElementById('starsInput').addEventListener('input', updatePriceDisplay);
+
+            // Admin panel button
+            document.getElementById('adminPanelBtn').addEventListener('click', function() {
+                if (!isAdminAuthenticated) {
+                    showPasswordModal();
+                } else {
+                    showAdminPanel();
+                }
+            });
+        }
+
+        // Show/Hide functions
+        function showUserPanel() {
+            document.getElementById('userPanel').classList.add('active');
+            document.getElementById('adminPanel').classList.remove('active');
+            currentView = 'user';
+            
+            // Update stats
+            updateStats();
+        }
+
+        function showAdminPanel() {
+            if (!isAdminAuthenticated) {
+                showPasswordModal();
+                return;
+            }
+            
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('userPanel').classList.remove('active');
+            currentView = 'admin';
+            
+            // Load admin data
+            loadAdminData();
+        }
+
+        function showPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.getElementById('adminPassword').focus();
+            document.getElementById('passwordError').style.display = 'none';
+        }
+
+        function hidePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('passwordError').style.display = 'none';
+        }
+
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            const errorElement = document.getElementById('passwordError');
+            
+            if (password === CONFIG.ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                hidePasswordModal();
+                showAdminPanel();
+            } else {
+                errorElement.textContent = 'ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।';
+                errorElement.style.display = 'block';
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            showUserPanel();
+            alert('অ্যাডমিন প্যানেল থেকে লগআউট করা হয়েছে।');
+        }
+
+        // Payment method selection
+        function selectPaymentMethod(method) {
+            // Remove previous selection
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            const selectedOption = document.querySelector(`.payment-option.payment-${method}`);
+            selectedOption.classList.add('selected');
+            
+            selectedPaymentMethod = method;
+            
+            // Update form
+            const methodNames = {
+                bkash: 'বিকাশ',
+                nagad: 'নগদ',
+                rocket: 'রকেট'
+            };
+            
+            document.getElementById('selectedPaymentMethod').value = methodNames[method];
+        }
+
+        // Real-time price calculation
+        function setupRealTimePrice() {
+            updatePriceDisplay();
+        }
+
+        function updatePriceDisplay() {
+            const starsInput = document.getElementById('starsInput');
+            const stars = parseInt(starsInput.value) || 0;
+            const priceDisplay = document.getElementById('bdtPriceDisplay');
+            
+            if (stars < 1) {
+                priceDisplay.textContent = 'অবৈধ স্টার সংখ্যা';
+                priceDisplay.classList.remove('success');
+                priceDisplay.classList.add('error');
+                return;
+            }
+            
+            const bdtPrice = stars * CONFIG.STARS_TO_BDT_RATE;
+            const usdPrice = (bdtPrice / 110).toFixed(2);
+            
+            priceDisplay.textContent = `${stars} স্টার = ৳ ${bdtPrice} (≈ $${usdPrice})`;
+            priceDisplay.classList.remove('error');
+            priceDisplay.classList.add('success');
+        }
+
+        // Package management
+        function addCustomPackage() {
+            const starsInput = document.getElementById('starsInput');
+            const stars = parseInt(starsInput.value) || 0;
+            
+            if (stars < 1) {
+                alert('দয়া করে সঠিক স্টার সংখ্যা লিখুন');
+                return;
+            }
+            
+            const bdtPrice = stars * CONFIG.STARS_TO_BDT_RATE;
+            const usdPrice = (bdtPrice / 110).toFixed(2);
+            
+            // Check if package already exists
+            if (packages.find(p => p.stars === stars)) {
+                alert('এই প্যাকেজটি ইতিমধ্যে আছে!');
+                return;
+            }
+            
+            // Add new package
+            packages.push({
+                stars: stars,
+                bdt: bdtPrice,
+                usd: usdPrice
+            });
+            
+            // Sort packages by stars
+            packages.sort((a, b) => a.stars - b.stars);
+            
+            savePackages();
+            loadUserPackages();
+            
+            // Reset input
+            starsInput.value = '';
+            updatePriceDisplay();
+            
+            alert('নতুন প্যাকেজ সফলভাবে যোগ করা হয়েছে!');
+        }
+
+        function loadUserPackages() {
+            const packagesGrid = document.getElementById('packagesGrid');
+            packagesGrid.innerHTML = '';
+            
+            packages.forEach(pkg => {
+                const packageCard = document.createElement('div');
+                packageCard.className = 'package-card';
+                packageCard.dataset.stars = pkg.stars;
+                packageCard.dataset.bdt = pkg.bdt;
+                
+                packageCard.innerHTML = `
+                    <div class="stars-count">
+                        <i class="fas fa-star"></i> ${pkg.stars.toLocaleString()} স্টার
+                    </div>
+                    <div class="price-bdt">পাবেন ৳ ${pkg.bdt.toLocaleString()}</div>
+                    <div class="price-usd">≈ $${pkg.usd}</div>
+                    <button class="buy-btn" onclick="selectPackage(${pkg.stars}, ${pkg.bdt})">
+                        এই রেটে বিক্রি করুন
+                    </button>
+                `;
+                
+                packagesGrid.appendChild(packageCard);
+            });
+        }
+
+        function selectPackage(stars, bdtPrice) {
+            // Remove previous selection
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to clicked card
+            const selectedCard = document.querySelector(`.package-card[data-stars="${stars}"]`);
+            if (selectedCard) {
+                selectedCard.classList.add('selected');
+            }
+            
+            // Update form
+            document.getElementById('selectedPackage').value = `${stars} স্টার = ৳ ${bdtPrice}`;
+        }
+
+        // Order management
+        async function submitOrder() {
+            const username = document.getElementById('telegramUsername').value.trim();
+            const packageText = document.getElementById('selectedPackage').value;
+            const paymentMethod = document.getElementById('selectedPaymentMethod').value;
+            const paymentNumber = document.getElementById('customPaymentNumber').value.trim();
+            const telegramScreenshotFile = document.getElementById('telegramScreenshot').files[0];
+            
+            if (!username || !packageText || !paymentMethod || !paymentNumber || !telegramScreenshotFile) {
+                alert('দয়া করে সব তথ্য পূরণ করুন এবং স্ক্রিনশট আপলোড করুন');
+                return;
+            }
+            
+            if (!selectedPaymentMethod) {
+                alert('দয়া করে একটি পেমেন্ট মাধ্যম নির্বাচন করুন');
+                return;
+            }
+            
+            // Validate phone number
+            if (!/^01[3-9]\d{8}$/.test(paymentNumber)) {
+                alert('দয়া করে সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)');
+                return;
+            }
+            
+            // Extract stars from package text
+            const starsMatch = packageText.match(/(\d+)/);
+            if (!starsMatch) {
+                alert('অবৈধ প্যাকেজ সিলেকশন');
+                return;
+            }
+            
+            const stars = parseInt(starsMatch[0]);
+            const bdtPrice = stars * CONFIG.STARS_TO_BDT_RATE;
+            
+            try {
+                // Read screenshot as base64
+                const telegramScreenshot = await readFileAsDataURL(telegramScreenshotFile);
+                
+                const order = {
+                    id: Date.now(),
+                    username: username,
+                    stars: stars,
+                    bdtPrice: bdtPrice,
+                    package: packageText,
+                    paymentMethod: selectedPaymentMethod,
+                    paymentNumber: paymentNumber,
+                    telegramScreenshot: telegramScreenshot,
+                    timestamp: new Date().toISOString(),
+                    status: 'pending',
+                    verified: false,
+                    paid: false
+                };
+                
+                orders.push(order);
+                saveData();
+                
+                // Update stats
+                updateStats();
+                
+                // Success message
+                alert('✅ স্টার বিক্রির আবেদন সফলভাবে জমা দেওয়া হয়েছে!\nঅ্যাডমিন ভেরিফিকেশনের জন্য ৫-১০ মিনিট অপেক্ষা করুন।\nভেরিফাই করলে আপনার নম্বরে টাকা পাঠানো হবে।');
+                
+                // Reset form
+                document.getElementById('orderForm').reset();
+                document.querySelectorAll('.package-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                document.querySelectorAll('.payment-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                document.getElementById('selectedPackage').value = '';
+                document.getElementById('selectedPaymentMethod').value = '';
+                document.getElementById('customPaymentNumber').value = '';
+                selectedPaymentMethod = null;
+                
+                // If admin is logged in, refresh admin view
+                if (currentView === 'admin' && isAdminAuthenticated) {
+                    loadAdminData();
+                }
+            } catch (error) {
+                alert('স্ক্রিনশট আপলোডে সমস্যা হয়েছে। দয়া করে আবার চেষ্টা করুন।');
+            }
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = (e) => reject(e);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Stats management
+        function updateStats() {
+            const totalStars = orders.reduce((sum, order) => sum + order.stars, 0);
+            const verifiedOrders = orders.filter(order => order.verified).length;
+            const activeSellers = new Set(orders.map(order => order.username)).size;
+            const pendingPayment = orders
+                .filter(order => order.verified && !order.paid)
+                .reduce((sum, order) => sum + order.bdtPrice, 0);
+            
+            // Update user panel stats
+            document.getElementById('totalStars').textContent = totalStars.toLocaleString();
+            document.getElementById('verifiedOrders').textContent = verifiedOrders;
+            document.getElementById('activeSellers').textContent = activeSellers;
+            
+            // Update admin stats if needed
+            if (currentView === 'admin' && isAdminAuthenticated) {
+                const pendingOrders = orders.filter(order => !order.verified).length;
+                const paidOrders = orders.filter(order => order.paid).length;
+                
+                document.getElementById('adminPendingOrders').textContent = pendingOrders;
+                document.getElementById('adminVerifiedOrders').textContent = verifiedOrders;
+                document.getElementById('adminPendingPayment').textContent = `৳ ${pendingPayment.toLocaleString()}`;
+                document.getElementById('totalOrdersCount').textContent = orders.length;
+                document.getElementById('pendingOrdersCount').textContent = pendingOrders;
+                document.getElementById('pendingPayment').textContent = `৳ ${pendingPayment.toLocaleString()}`;
+            }
+        }
+
+        // Admin functions
+        function loadAdminData() {
+            updateStats();
+            showPendingOrders();
+            updateLastUpdateTime();
+        }
+
+        function showPendingOrders() {
+            const pendingOrders = orders.filter(order => !order.verified);
+            displayVerificationContent(pendingOrders, 'পেন্ডিং অর্ডার');
+        }
+
+        function showVerifiedOrders() {
+            const verifiedOrders = orders.filter(order => order.verified && !order.paid);
+            displayVerificationContent(verifiedOrders, 'ভেরিফাইড অর্ডার (পেমেন্ট বাকি)');
+        }
+
+        function showPaidOrders() {
+            const paidOrders = orders.filter(order => order.paid);
+            displayVerificationContent(paidOrders, 'পেমেন্ট করা অর্ডার');
+        }
+
+        function displayVerificationContent(orderList, title) {
+            const contentDiv = document.getElementById('verificationContent');
+            
+            if (orderList.length === 0) {
+                contentDiv.innerHTML = `
+                    <div style="text-align: center; padding: 50px;">
+                        <i class="fas fa-inbox" style="font-size: 48px; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--gray);">কোন অর্ডার নেই</h3>
+                        <p style="color: var(--gray);">${title} পাওয়া যায়নি</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = `<h3 style="margin-bottom: 20px; color: var(--dark);">${title} (${orderList.length})</h3>`;
+            html += '<div class="verification-grid">';
+            
+            orderList.forEach(order => {
+                const statusClass = order.paid ? 'paid' : (order.verified ? 'verified' : 'pending');
+                const statusText = order.paid ? 'পেমেন্ট করা' : (order.verified ? 'ভেরিফাইড' : 'পেন্ডিং');
+                const statusColor = order.paid ? '#3498db' : (order.verified ? 'var(--success)' : 'var(--warning)');
+                
+                const methodNames = {
+                    bkash: 'বিকাশ',
+                    nagad: 'নগদ',
+                    rocket: 'রকেট'
+                };
+                
+                html += `
+                    <div class="verification-item ${statusClass}">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <strong>${order.username}</strong>
+                            <span style="background: ${statusColor}; color: white; padding: 3px 10px; border-radius: 12px; font-size: 12px;">
+                                ${statusText}
+                            </span>
+                        </div>
+                        <p>${order.package}</p>
+                        <p style="font-size: 14px; color: var(--primary); font-weight: 500;">
+                            পাঠাতে হবে: ৳ ${order.bdtPrice}
+                        </p>
+                        <p style="font-size: 12px; color: var(--gray); margin-bottom: 15px;">
+                            ${new Date(order.timestamp).toLocaleString()}
+                        </p>
+                        
+                        <!-- Payment Information -->
+                        <div class="payment-info">
+                            <p><strong>পেমেন্ট মাধ্যম:</strong> ${methodNames[order.paymentMethod]}</p>
+                            <p><strong>পেমেন্ট নম্বর:</strong> ${order.paymentNumber}</p>
+                            <p><strong>টাকা পাঠাতে হবে:</strong> ৳ ${order.bdtPrice}</p>
+                        </div>
+                        
+                        <!-- Screenshot -->
+                        <div style="margin-top: 15px;">
+                            <p style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">স্টার পাঠানোর স্ক্রিনশট:</p>
+                            <img src="${order.telegramScreenshot}" alt="স্টার পাঠানোর স্ক্রিনশট" class="screenshot-img">
+                        </div>
+                        
+                        ${!order.verified ? `
+                            <div class="action-buttons">
+                                <button class="verify-action-btn verify-btn" onclick="verifyOrder(${order.id})">
+                                    <i class="fas fa-check"></i> ভেরিফাই
+                                </button>
+                                <button class="verify-action-btn reject-btn" onclick="rejectOrder(${order.id})">
+                                    <i class="fas fa-times"></i> রিজেক্ট
+                                </button>
+                            </div>
+                        ` : ''}
+                        
+                        ${order.verified && !order.paid ? `
+                            <div class="action-buttons">
+                                <button class="verify-action-btn mark-paid-btn" onclick="markAsPaid(${order.id})">
+                                    <i class="fas fa-money-bill-wave"></i> পেমেন্ট করা হয়েছে
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+        function verifyOrder(orderId) {
+            const orderIndex = orders.findIndex(order => order.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].verified = true;
+                orders[orderIndex].status = 'verified';
+                saveData();
+                updateStats();
+                showPendingOrders();
+                alert('অর্ডার ভেরিফাই করা হয়েছে! এখন ইউজারকে টাকা পাঠান।');
+            }
+        }
+
+        function rejectOrder(orderId) {
+            if (!confirm('আপনি কি এই অর্ডারটি রিজেক্ট করতে চান?')) {
+                return;
+            }
+            
+            const orderIndex = orders.findIndex(order => order.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'rejected';
+                saveData();
+                updateStats();
+                showPendingOrders();
+                alert('অর্ডার রিজেক্ট করা হয়েছে!');
+            }
+        }
+
+        function markAsPaid(orderId) {
+            if (!confirm('আপনি কি এই অর্ডারের পেমেন্ট সম্পন্ন করেছেন?')) {
+                return;
+            }
+            
+            const orderIndex = orders.findIndex(order => order.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].paid = true;
+                orders[orderIndex].status = 'paid';
+                saveData();
+                updateStats();
+                showVerifiedOrders();
+                alert('পেমেন্ট সফলভাবে মার্ক করা হয়েছে!');
+            }
+        }
+
+        // Theme functions
+        function changeTheme(theme) {
+            const root = document.documentElement;
+            const themeOptions = document.querySelectorAll('.theme-option');
+            
+            // Remove active class from all options
+            themeOptions.forEach(option => option.classList.remove('active'));
+            
+            // Add active class to selected option
+            event.target.closest('.theme-option').classList.add('active');
+            
+            switch(theme) {
+                case 'dark':
+                    root.style.setProperty('--primary', '#7289da');
+                    root.style.setProperty('--dark', '#ffffff');
+                    root.style.setProperty('--light', '#2c2f33');
+                    document.body.style.background = '#23272a';
+                    break;
+                case 'blue':
+                    root.style.setProperty('--primary', '#3498db');
+                    root.style.setProperty('--secondary', '#2ecc71');
+                    break;
+                case 'green':
+                    root.style.setProperty('--primary', '#27ae60');
+                    root.style.setProperty('--secondary', '#e74c3c');
+                    break;
+                default: // light
+                    root.style.setProperty('--primary', '#0088cc');
+                    root.style.setProperty('--dark', '#1a1a2e');
+                    root.style.setProperty('--light', '#f8f9fa');
+                    document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+            }
+            
+            localStorage.setItem('theme', theme);
+        }
+
+        // Utility functions
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const formattedTime = now.toLocaleString('bn-BD', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('lastUpdate').textContent = formattedTime;
+        }
+
+        // Initialize theme from localStorage
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        const themeOptions = document.querySelectorAll('.theme-option');
+        themeOptions.forEach(option => {
+            if (option.textContent.includes(savedTheme.charAt(0).toUpperCase() + savedTheme.slice(1))) {
+                option.classList.add('active');
+            }
+        });
+        changeTheme(savedTheme);
+    </script>
+</body>
+</html>
